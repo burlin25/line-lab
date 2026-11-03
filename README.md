@@ -1,2 +1,37 @@
-# line-lab
-A sports market analytics dashboard comparing live sportsbook lines, prices, and quote freshness, with clear visualizations and CSV exports for data-driven research.
+# Line Lab
+
+A dark sports-market research app: browse sports and games, build a singles or parlay slip, and compare fresh, exact-match prices across FanDuel, DraftKings, BetMGM and Caesars where the feed has coverage.
+
+## Experience
+
+- Popular sport tabs plus an active-league catalog.
+- Games organized by matchup, with moneyline, spread, and total selections.
+- On-demand market discovery and additional markets/player props per game.
+- A locally saved research slip, singles/parlay mode, and example stake input.
+- Exact-match sportsbook comparisons, quote ages, indicative total returns, coverage ratings, and contextual review notes.
+- Missing or stale quotes are excluded. No simulated quotes or win predictions.
+
+## Comparison rules
+
+Selections match on event, market, outcome, player/team description, and point line. Only quotes no more than 15 minutes old and games that have not started are eligible. Ratings describe comparison coverage and relative price, not win likelihood or positive expected value.
+
+Parlay totals multiply the same book’s decimal odds and are **indicative estimates only**. Actual acceptance, payout, promotions, and settlement rules must be confirmed at the sportsbook. A book must quote every leg; missing legs are never substituted. Same-game parlay estimates are disabled because this feed does not supply correlated parlay quotes. Singles can still include selections from the same game.
+
+## Data and quota
+
+The Odds API supplies all live data. The standard board requests `h2h,spreads,totals` (up to three credits per uncached league request). Market discovery and individual additional market requests can each consume credits. All odds routes cache responses for 15 minutes; the active-sports list caches for one hour. UI timers update ages without polling the provider.
+
+Coverage is limited to the provider’s returned markets and configured books; it is not every bet offered by every sportsbook. No wager placement or sportsbook account access is implemented.
+
+## Development
+
+1. Edit `worker/page.html`, `worker/client.js`, `worker/model.mjs`, or `worker/api.js`.
+2. Run `python3 scripts/connect-live.py` to embed the client and model into `worker/index.js`.
+3. Run `bash scripts/build.sh`, `node scripts/validate-artifact.mjs`, and `node scripts/test-worker.mjs`.
+4. For local preview, supply `ODDS_API_KEY` through the process environment and run `node scripts/preview.mjs`. Without the environment variable, the preview reads it from stdin; disable terminal echo before doing so. Preview binds only to `127.0.0.1:5175`.
+
+The hosted secret `ODDS_API_KEY` is configured through Sites runtime secrets. Never commit its value or put it into browser code. `work/` and local environment files are ignored.
+
+This remains a draft; editing or testing locally does not deploy it.
+
+Provider documentation: https://the-odds-api.com/liveapi/guides/v4/
