@@ -1,0 +1,6 @@
+work/
+.env
+.env.*
+!.env.example
+.DS_Store
+outputs/
