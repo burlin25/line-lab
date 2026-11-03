@@ -2,6 +2,22 @@
 
 A dark sports-market research app: browse sports and games, build a singles or parlay slip, and compare fresh, exact-match prices across FanDuel, DraftKings, BetMGM and Caesars where the feed has coverage.
 
+## Screenshots
+
+### Browse games and build a slip
+
+Choose a sport, explore each game’s markets, and add selections to a singles or parlay research slip.
+
+![Line Lab home page with sport selection, game markets, and a two-selection research slip](docs/screenshots/home-and-slip.png)
+
+### Compare sportsbook prices
+
+Compare exact-match quotes across books, with indicative parlay returns and missing coverage clearly labeled.
+
+![Sportsbook comparison showing indicative parlay returns and exact-match coverage](docs/screenshots/sportsbook-comparison.png)
+
+*Captured November 3, 2026. Prices are historical screenshots, not current offers. Parlay returns are estimates.*
+
 ## Experience
 
 - Popular sport tabs plus an active-league catalog.
