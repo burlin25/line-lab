@@ -51,3 +51,20 @@ The hosted secret `ODDS_API_KEY` is configured through Sites runtime secrets. Ne
 This remains a draft; editing or testing locally does not deploy it.
 
 Provider documentation: https://the-odds-api.com/liveapi/guides/v4/
+
+## Local demo (no API key)
+
+From the project root, run:
+
+```sh
+python3 scripts/connect-live.py
+node scripts/preview.mjs --demo
+```
+
+Open http://127.0.0.1:5175. Demo mode makes no provider requests and ignores any API key in the environment. The banner and comparison dialog identify every price as fictional. Four familiar book labels are used for illustrative comparisons only. Each sport tab uses the same fictional matchups; these are not real schedules.
+
+The clock is fixed at January 15, 2030, 18:00 UTC, so fixtures remain usable. Two games are upcoming; a third appears under All games and is already started. BetMGM quotes are stale, Caesars lacks away moneylines and has a different home spread. Additional markets include a fictional player-points example. The normal comparison rules remain active.
+
+Demo slips use `line-lab-demo-slip-v1`, separate from live slips. Demo responses are never cached and never enter the live provider cache. Restart without `--demo` for live mode; live errors never fall back to fixtures. Demo routes and fixtures are local preview code only, excluded from the deployable Worker.
+
+Run `node scripts/test-demo.mjs` alongside the existing validation commands to check fixture routing, zero provider requests, and comparison restrictions.
